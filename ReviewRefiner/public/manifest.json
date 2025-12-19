@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "ReviewRefiner Gemini 3",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.google.com/maps/*"],
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/maps/*",
+        "https://www.google.com/search?*q=maps*"
+      ],
+      "js": ["assets/content.js"]
+    }
+  ]
+}
